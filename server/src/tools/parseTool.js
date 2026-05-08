@@ -1,8 +1,8 @@
 // 数据解析工具：提炼用户数据的核心亮点与趋势
-import { createQwenModel } from '../models/qwen.js';
+import { createParseModel } from '../models/models.js';
 
 export async function parseUserDataTool(userData) {
-  const model = createQwenModel();
+  const model = createParseModel();
 
   const prompt = `你是一位资深数据分析师。请对以下用户数据进行深度解析，提取核心亮点与发展趋势。
 
@@ -21,11 +21,8 @@ ${JSON.stringify(userData, null, 2)}
   const text = response.content;
 
   try {
-    // 尝试从响应中提取 JSON
     const jsonMatch = text.match(/\{[\s\S]*\}/);
-    if (jsonMatch) {
-      return JSON.parse(jsonMatch[0]);
-    }
+    if (jsonMatch) return JSON.parse(jsonMatch[0]);
     return { raw: text };
   } catch {
     return { raw: text };

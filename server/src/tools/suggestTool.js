@@ -1,8 +1,8 @@
 // 建议生成工具：推送定制化建议及场景化祝福
-import { createQwenModel } from '../models/qwen.js';
+import { createSuggestModel } from '../models/models.js';
 
 export async function generateSuggestionsTool(parsedData, userData) {
-  const model = createQwenModel();
+  const model = createSuggestModel();
 
   const prompt = `你是一位温暖有洞见的人生导师兼数据顾问。基于以下解析结果和用户原始数据，生成个性化建议与场景化祝福。
 
@@ -23,9 +23,7 @@ ${JSON.stringify(parsedData, null, 2)}
 
   try {
     const jsonMatch = text.match(/\[[\s\S]*\]/);
-    if (jsonMatch) {
-      return JSON.parse(jsonMatch[0]);
-    }
+    if (jsonMatch) return JSON.parse(jsonMatch[0]);
     return [{ type: 'advice', title: '继续加油', content: '基于数据，持续优化', emoji: '👍' }];
   } catch {
     return [{ type: 'advice', title: '数据驱动', content: '保持增长势头', emoji: '💪' }];
