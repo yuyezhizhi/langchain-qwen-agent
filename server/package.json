@@ -1,0 +1,21 @@
+{
+  "name": "langchain-qwen-agent-server",
+  "version": "1.0.0",
+  "description": "LangChain.js Agent Server with Qwen Multi-Modal Model",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@langchain/community": "^0.3.19",
+    "@langchain/core": "^0.3.35",
+    "@langchain/langgraph": "^0.3.4",
+    "@langchain/qwen": "^0.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "langchain": "^0.3.19"
+  }
+}
