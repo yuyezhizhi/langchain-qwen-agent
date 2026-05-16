@@ -1,10 +1,11 @@
 const API_BASE = '/api';
+const MOCK_BASE = '/api/mock';
 
 /**
  * 串联三大核心服务，SSE 流式接收各阶段结果
  */
 export function streamPipeline(userData, callbacks) {
-  return new EventSource(`/api/stream-events?data=${encodeURIComponent(JSON.stringify(userData))}`);
+  return new EventSource(`${API_BASE}/stream-events?data=${encodeURIComponent(JSON.stringify(userData))}`);
 }
 
 /**
@@ -12,6 +13,18 @@ export function streamPipeline(userData, callbacks) {
  */
 export async function runPipelineAPI(userData) {
   const res = await fetch(`${API_BASE}/stream-events`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ userData }),
+  });
+  return res.json();
+}
+
+/**
+ * Mock 模式：模拟 pipeline 响应
+ */
+export async function runMockPipeline(userData) {
+  const res = await fetch(`${MOCK_BASE}/pipeline`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ userData }),

@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./server
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MOCK_MODE=true
+    command: >
+      sh -c "echo '🎭 Mock 模式已启动，无需 API Key' && node index.js"
+
+  frontend:
+    build: ./client
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:3000
+
+# 使用说明:
+# docker-compose -f docker-compose.mock.yaml up
+# 访问 http://localhost:80
