@@ -218,6 +218,30 @@ CLIENT_URL=http://localhost:5173
 4. **Prompt 工程优化** - JSON 输出格式化与容错处理
 5. **Mock 模式设计** - 无 API Key 也能演示
 
+### 🧠 高级特性（新增）
+
+6. **记忆管理系统** - 短期/长期记忆双层架构，支持记忆巩固和语义搜索
+7. **上下文窗口管理** - 智能 Token 截断，保证对话连贯性
+8. **用户画像持久化** - 从交互数据自动提取用户特征和行为模式
+9. **智能体反思机制** - 任务执行后自我评估，持续优化策略
+
+### API 接口
+
+| 接口 | 方法 | 说明 |
+|:---|:---|:---|
+| `/api/parse` | POST | 解析用户数据，提炼亮点与趋势 |
+| `/api/generate-image` | POST | 生成个性化图片 |
+| `/api/suggest` | POST | 生成定制化建议 |
+| `/api/stream-events` | GET/POST | SSE 流式事件（智能体推理过程） |
+| `/api/mock/pipeline` | POST | Mock 模式完整流程 |
+| `/api/memory/stats` | GET | 记忆统计信息 ⭐ |
+| `/api/memory/context` | GET | 导出上下文 ⭐ |
+| `/api/memory/add` | POST | 添加记忆 ⭐ |
+| `/api/memory/search` | GET | 语义搜索记忆 ⭐ |
+| `/api/profile/summary` | GET | 获取用户画像 ⭐ |
+| `/api/reflection/summary` | GET | 获取反思总结 ⭐ |
+| `/health` | GET | 健康检查 |
+
 ---
 
 ## 🤝 贡献

@@ -83,6 +83,9 @@
         </div>
       </section>
 
+      <!-- 记忆管理面板 -->
+      <MemoryPanel v-if="step === 'done'" />
+
       <section v-if="imageData" class="result-section">
         <h2>🎨 个性图片</h2>
         <div class="result-card">
@@ -110,8 +113,9 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useAgentStore } from '../stores/agentStore.js';
-import { runPipelineAPI } from '../services/api.js';
+import { runPipelineAPI, runMockPipeline } from '../services/api.js';
 import { demoCases } from '../../demo-data.js';
+import MemoryPanel from '../components/MemoryPanel.vue';
 
 const store = useAgentStore();
 const userDataText = ref('');
